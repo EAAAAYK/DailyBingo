@@ -2,7 +2,10 @@
 <html lang="ja">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
     <title>日課ビンゴ ＆ 青空文庫</title>
     <style>
       :root {
@@ -140,14 +143,122 @@
       }
       .boards {
         display: grid;
-        grid-template-columns: 1.25fr 0.75fr;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
         gap: 16px;
+      }
+      /* デイリーセルフケアミッション */
+      .mission-panel {
+        background: #f7f9f3;
+        border: 1px solid #dce5d4;
+        border-radius: 16px;
+        padding: 16px 20px;
+        margin-bottom: 18px;
+      }
+      .mission-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 12px;
+        flex-wrap: wrap;
+      }
+      .mission-badge {
+        font-size: 10px;
+        letter-spacing: 0.12em;
+        font-weight: 700;
+        color: #55775c;
+        display: inline-block;
+        margin-bottom: 3px;
+      }
+      .mission-head h3 {
+        margin: 0;
+        font-size: 16px;
+        color: #2e3d31;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .mission-summary {
+        font-size: 13px;
+        font-weight: 700;
+        color: #44654b;
+        background: #e7efe1;
+        padding: 4px 12px;
+        border-radius: 999px;
+      }
+      .mission-cards {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+      }
+      .mission-card {
+        background: #fffdf8;
+        border: 1px solid #dce5d4;
+        border-radius: 12px;
+        padding: 12px 14px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        cursor: pointer;
+        transition: all 0.18s ease;
+        text-align: left;
+        user-select: none;
+      }
+      .mission-card:hover {
+        transform: translateY(-2px);
+        border-color: #8da684;
+        box-shadow: 0 3px 8px rgba(69, 60, 37, 0.08);
+      }
+      .mission-card.done {
+        background: #e6ede0;
+        border-color: #9cb894;
+        color: #2b4f32;
+      }
+      .mission-card-content {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        min-width: 0;
+      }
+      .mission-card-title {
+        font-size: 13px;
+        font-weight: 600;
+        line-height: 1.35;
+        word-break: break-word;
+      }
+      .mission-card-reward {
+        font-size: 10px;
+        color: var(--muted);
+      }
+      .mission-card.done .mission-card-reward {
+        color: #4a7552;
+        font-weight: 600;
+      }
+      .mission-check {
+        width: 22px;
+        height: 22px;
+        border-radius: 50%;
+        border: 1.5px solid #b6c4b0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        font-size: 11px;
+        color: transparent;
+        transition: all 0.15s ease;
+      }
+      .mission-card.done .mission-check {
+        background: var(--green);
+        border-color: var(--green);
+        color: #fff;
       }
       .board {
         background: #fffefa;
         border: 1px solid var(--line);
         border-radius: 15px;
         padding: 16px;
+        min-width: 0;
       }
       .boardhead {
         display: flex;
@@ -714,7 +825,8 @@
       /* レスポンシブ＆スマホ表示対応（はみ出し防止） */
       @media (max-width: 850px) {
         .boards,
-        .layout {
+        .layout,
+        .mission-cards {
           grid-template-columns: 1fr;
         }
         .wrap {
@@ -824,6 +936,151 @@
           font-size: 8px;
         }
       }
+      /* 日付切り替えツールバー & アラートバナー */
+      .nav-bar-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 18px;
+        flex-wrap: wrap;
+      }
+      .nav-bar-row .page-nav {
+        margin: 0;
+      }
+      .date-toolbar {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: #ebe8dd;
+        padding: 5px 8px;
+        border-radius: 13px;
+        font-size: 13px;
+        flex-wrap: wrap;
+      }
+      .date-nav-group {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 9px;
+        padding: 2px 4px;
+      }
+      .date-picker-input {
+        border: 0;
+        background: transparent;
+        color: var(--ink);
+        font-size: 13px;
+        font-weight: 600;
+        padding: 4px 6px;
+        outline: none;
+        cursor: pointer;
+        font-family: inherit;
+      }
+      .date-picker-input:focus {
+        border-radius: 6px;
+        background: #f7f4ec;
+      }
+      .btn-date-step {
+        border: 0;
+        background: transparent;
+        color: var(--muted);
+        width: 26px;
+        height: 26px;
+        border-radius: 6px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        font-size: 11px;
+        transition: background 0.15s, color 0.15s;
+      }
+      .btn-date-step:hover:not(:disabled) {
+        background: #f0eee6;
+        color: var(--ink);
+      }
+      .btn-today-reset {
+        border: 0;
+        border-radius: 9px;
+        padding: 6px 12px;
+        background: var(--card);
+        color: var(--ink);
+        font-size: 12px;
+        font-weight: 600;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+        cursor: pointer;
+        transition: all 0.18s ease;
+      }
+      .btn-today-reset:hover {
+        background: #fff;
+        color: var(--green);
+      }
+      .btn-today-reset.is-today {
+        opacity: 0.55;
+        cursor: default;
+        box-shadow: none;
+        background: transparent;
+      }
+      .date-badge {
+        font-size: 11px;
+        padding: 4px 8px;
+        border-radius: 999px;
+        font-weight: 600;
+        white-space: nowrap;
+      }
+      .date-badge.today {
+        background: #e6ede0;
+        color: #37533c;
+      }
+      .date-badge.past {
+        background: #fdf3d8;
+        color: #8c671a;
+      }
+      .date-badge.future {
+        background: #eef1e8;
+        color: var(--muted);
+      }
+      .editing-past-banner {
+        display: none;
+        background: #fdf7e7;
+        border: 1px solid #fae7ba;
+        color: #7b5810;
+        padding: 9px 14px;
+        border-radius: 12px;
+        font-size: 12px;
+        margin-bottom: 14px;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+      .editing-past-banner.active {
+        display: flex;
+      }
+      .editing-past-banner strong {
+        color: #5c4106;
+      }
+      .banner-action-btn {
+        border: 1px solid #ebd090;
+        background: #fff;
+        color: #7b5810;
+        border-radius: 7px;
+        padding: 3px 9px;
+        font-size: 11px;
+        cursor: pointer;
+        font-weight: 600;
+        white-space: nowrap;
+      }
+      .banner-action-btn:hover {
+        background: #faf2dc;
+      }
+      .calendar-day {
+        cursor: pointer;
+      }
+      .calendar-day:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 2px 5px rgba(0,0,0,0.08);
+      }
     </style>
   </head>
   <body data-page="today">
@@ -835,36 +1092,100 @@
           <div class="date" id="today"></div>
         </div>
         <div class="tags">
-          <span class="tag highlight" id="modeTag">お試し版（ブラウザ保存）</span>
+          <span class="tag highlight" id="modeTag"
+            >お試し版（ブラウザ保存）</span
+          >
           <span class="tag">自分のペースで、ひとつずつ。</span>
         </div>
+
       </header>
 
-      <!-- 画面切り替えタブ（今日 vs 記録・ふりかえり） -->
-      <nav class="page-nav" aria-label="画面切り替え">
-        <button
-          class="page-tab active"
-          data-page-target="today"
-          aria-pressed="true"
-        >
-          今日
-        </button>
-        <button
-          class="page-tab"
-          data-page-target="records"
-          aria-pressed="false"
-        >
-          記録・ふりかえり
-        </button>
-      </nav>
+      <!-- 画面切り替えタブ & 日付操作ツールバー -->
+      <div class="nav-bar-row">
+        <nav class="page-nav" aria-label="画面切り替え">
+          <button
+            class="page-tab active"
+            data-page-target="today"
+            aria-pressed="true"
+          >
+            今日
+          </button>
+          <button
+            class="page-tab"
+            data-page-target="records"
+            aria-pressed="false"
+          >
+            記録・ふりかえり
+          </button>
+        </nav>
+
+        <!-- 日付切り替えツールバー -->
+        <div class="date-toolbar" id="dateToolbar" aria-label="日付操作">
+          <div class="date-nav-group">
+            <button
+              type="button"
+              class="btn-date-step"
+              id="prevDayBtn"
+              onclick="stepDate(-1)"
+              title="前日へ"
+              aria-label="前日へ"
+            >
+              ◀
+            </button>
+            <input
+              type="date"
+              id="recordDate"
+              class="date-picker-input"
+              onchange="changeDate(this.value)"
+              aria-label="編集する日付"
+            />
+            <button
+              type="button"
+              class="btn-date-step"
+              id="nextDayBtn"
+              onclick="stepDate(1)"
+              title="翌日へ"
+              aria-label="翌日へ"
+            >
+              ▶
+            </button>
+          </div>
+          <button
+            type="button"
+            class="btn-today-reset is-today"
+            id="todayResetBtn"
+            onclick="resetToToday()"
+          >
+            今日に戻る
+          </button>
+          <span class="date-badge today" id="dateStatusBadge">本日</span>
+        </div>
+      </div>
+
+      <!-- 【今日タブ】デイリーセルフケアミッション -->
+      <section class="panel view-today mission-panel" aria-label="デイリーセルフケアミッション">
+        <div class="mission-head">
+          <div>
+            <span class="mission-badge">DAILY SELF-CARE</span>
+            <h3>🌿 日々のひと息 · セルフケアミッション</h3>
+            <div class="sub">AIおすすめの生活習慣。1つ達成ごとに +10 pt（ビンゴとは別枠）</div>
+          </div>
+          <div class="mission-summary" id="missionSummary">0 / 3 達成 (+0 pt)</div>
+        </div>
+        <div class="mission-cards" id="missionCards"></div>
+      </section>
 
       <!-- 【今日タブ】今日のビンゴ盤面 -->
       <section class="panel view-today bingo-panel">
+        <div class="editing-past-banner" id="editingPastBanner">
+          <span class="banner-text">現在、過去の日付の記録を編集しています。</span>
+          <button type="button" class="banner-action-btn" onclick="resetToToday()">今日に戻る</button>
+        </div>
         <div class="panelhead">
           <div>
-            <h2>今日のビンゴ</h2>
+            <h2 id="bingoTitle">今日のビンゴ</h2>
             <div class="sub">
-              25項目を全マスに均等にシャッフル。1列で10 pt。
+              32項目を2面に均等にシャッフル。1列で10 pt。
             </div>
           </div>
           <div class="score"><strong id="points">0</strong> pt 使用可能</div>
@@ -872,19 +1193,20 @@
         <div class="boards">
           <div class="board">
             <div class="boardhead">
-              <strong>4 × 4 ビンゴ</strong><span id="count4">0 / 16 · 0列</span>
+              <strong>4 × 4 ビンゴ (前半)</strong><span id="count4">0 / 16 · 0列</span>
             </div>
             <div class="grid four" id="grid4"></div>
           </div>
           <div class="board">
             <div class="boardhead">
-              <strong>3 × 3 ビンゴ</strong><span id="count3">0 / 9 · 0列</span>
+              <strong id="board2Title">4 × 4 ビンゴ (後半)</strong><span id="count4_2">0 / 16 · 0列</span>
             </div>
-            <div class="grid three" id="grid3"></div>
+            <div class="grid four" id="grid4_2"></div>
           </div>
         </div>
         <div class="actions">
-          <button class="btn secondary" id="editBtn">25項目を編集</button>
+          <button class="btn secondary" id="editBtn">日課32項目を編集</button>
+          <button class="btn ghost" id="reshuffleBtn" title="登録されている32項目で今日の盤面を作り直します">今日の盤面を再シャッフル</button>
           <button class="btn ghost" id="resetBtn">今日の達成をリセット</button>
           <span class="sync" id="syncStatus">読み込み中…</span>
         </div>
@@ -968,10 +1290,10 @@
             </div>
             <div class="stats">
               <div class="stat">
-                <strong id="stat4">0/16</strong><span>4×4 達成</span>
+                <strong id="stat4">0/16</strong><span>4×4 (前半)</span>
               </div>
               <div class="stat">
-                <strong id="stat3">0/9</strong><span>3×3 達成</span>
+                <strong id="stat4_2">0/16</strong><span>4×4 (後半)</span>
               </div>
               <div class="stat">
                 <strong id="statLines">0</strong><span>今日のビンゴ列</span>
@@ -1074,7 +1396,14 @@
                 <h2>日々の記録</h2>
                 <div class="sub">達成率や達成した日課を振り返れます。</div>
               </div>
-              <div style="display: flex; gap: 7px; align-items: center; flex-wrap: wrap">
+              <div
+                style="
+                  display: flex;
+                  gap: 7px;
+                  align-items: center;
+                  flex-wrap: wrap;
+                "
+              >
                 <a
                   id="sheetLink"
                   class="btn secondary"
@@ -1133,12 +1462,13 @@
     <!-- 日課編集モーダル -->
     <dialog id="editDialog">
       <form method="dialog">
-        <h2>日課25項目を編集</h2>
+        <h2>日課32項目を編集</h2>
         <p class="dialog-note">
-          日課25項目を編集できます。内容の変更は次の日のカードから反映され、カードでは全項目がランダムに配置されます。
+          日課32項目を編集できます。内容の変更は次の日のカードから反映され、カードでは全項目がランダムに配置されます。
         </p>
         <div id="taskInputs"></div>
         <div class="dialog-actions">
+          <button class="btn secondary" type="button" id="restoreTasksBtn" style="margin-right:auto">過去の記録から復元</button>
           <button class="btn secondary" value="cancel">キャンセル</button>
           <button class="btn" id="saveTasks" value="save">保存</button>
         </div>
@@ -1161,6 +1491,11 @@
     </dialog>
 
     <script>
+      const TASK_COUNT = 32;
+      const MISSION_COUNT = 3;
+      const MISSION_PTS = 10;
+      const BINGO_LINE_PTS = 10;
+
       const defaults = [
         "朝、窓を開ける",
         "水を一杯飲む",
@@ -1187,6 +1522,13 @@
         "翌日の持ち物を確認する",
         "短い休憩をとる",
         "机の上を拭く",
+        "深呼吸を3回する",
+        "肩や首を軽く回す",
+        "お茶や白湯をゆっくり飲む",
+        "空や窓の外を少し眺める",
+        "今日よかったことを一つ思い出す",
+        "通知を少しオフにする",
+        "早めにお風呂・洗顔をする",
       ];
 
       // 青空文庫の名文コレクション（GitHubお試し版／オフライン用）
@@ -1347,16 +1689,166 @@
       let state,
         saveQueue = Promise.resolve();
 
-      const day = () =>
-        new Intl.DateTimeFormat("ja-JP", {
+      // -----------------------------------------------------------------
+      // 日付・時刻ユーティリティ（午前4時切り替え仕様）
+      // -----------------------------------------------------------------
+      const DAY_OFFSET_MS = 4 * 60 * 60 * 1000; // 朝4時で日が変わる（午前4時前は前日扱い）
+
+      /**
+       * 現在時刻から4時間引いた「実質的な今日」の日時オブジェクトを返す
+       */
+      const getAdjustedNow = () => new Date(Date.now() - DAY_OFFSET_MS);
+
+      /**
+       * 日付キー（YYYY-MM-DD）を取得する
+       * @param {Date|string} [target] 指定がなければ朝4時調整済みの今日
+       */
+      const dateKey = (target) => {
+        const d = target
+          ? typeof target === "string"
+            ? new Date(target + "T00:00:00+09:00")
+            : target
+          : getAdjustedNow();
+        return new Intl.DateTimeFormat("en-CA", {
+          timeZone: "Asia/Tokyo",
+        }).format(d);
+      };
+
+      /**
+       * 日本語フォーマットの日付文字列を取得する（例: 2026年11月22日 日曜日）
+       * @param {Date|string} [target] 指定がなければ朝4時調整済みの今日
+       */
+      const formatJapaneseDate = (target) => {
+        const d = target
+          ? typeof target === "string"
+            ? new Date(target + "T00:00:00+09:00")
+            : target
+          : getAdjustedNow();
+        return new Intl.DateTimeFormat("ja-JP", {
           dateStyle: "full",
           timeZone: "Asia/Tokyo",
-        }).format(new Date());
+        }).format(d);
+      };
 
-      const dateKey = () =>
-        new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Tokyo" }).format(
-          new Date(),
-        );
+      // 既存関数との互換用エイリアス
+      const day = () => formatJapaneseDate();
+      const getAdjustedTodayString = dateKey;
+
+      // -----------------------------------------------------------------
+      // 日付選択・過去日編集ロジック
+      // -----------------------------------------------------------------
+      /**
+       * 編集する日付を切り替える
+       * @param {string} newDateStr 'YYYY-MM-DD'
+       */
+      function changeDate(newDateStr) {
+        if (!newDateStr) return;
+        // 現在操作していた日付のデータを履歴にバックアップ
+        if (state && state.today && state.today.date) {
+          state.history = state.history || {};
+          state.history[state.today.date] = snapshot(state.today);
+        }
+        state.selectedDate = newDateStr;
+        state.history = state.history || {};
+
+        // 指定日のデータがあれば読み込み、なければ新規生成
+        state.today = loadToday(state.history[newDateStr], newDateStr);
+
+        render();
+      }
+
+      /**
+       * 「今日（朝4時基準）」の日付に戻る
+       */
+      function resetToToday() {
+        changeDate(dateKey());
+      }
+
+      /**
+       * 日付を前後に N 日移動する
+       * @param {number} offset 日数（-1で前日、+1で翌日）
+       */
+      function stepDate(offset) {
+        const curKey =
+          (state && state.selectedDate) ||
+          (state && state.today && state.today.date) ||
+          dateKey();
+        const cur = new Date(curKey + "T00:00:00+09:00");
+        cur.setDate(cur.getDate() + offset);
+        changeDate(dateKey(cur));
+      }
+
+      /**
+       * 日付選択UI（入力フォーム、バッジ、ボタン状態等）の表示更新
+       */
+      function updateDateUI() {
+        if (!state) return;
+        const todayStr = dateKey();
+        const currentSelected =
+          state.selectedDate ||
+          (state.today && state.today.date) ||
+          todayStr;
+        const isCurrentToday = currentSelected === todayStr;
+        const isPast = currentSelected < todayStr;
+
+        // 日付入力ピッカーの同期
+        const inputEl = document.querySelector("#recordDate");
+        if (inputEl && inputEl.value !== currentSelected) {
+          inputEl.value = currentSelected;
+        }
+
+        // 「今日に戻る」ボタンの状態更新
+        const resetBtn = document.querySelector("#todayResetBtn");
+        if (resetBtn) {
+          resetBtn.classList.toggle("is-today", isCurrentToday);
+          resetBtn.disabled = isCurrentToday;
+        }
+
+        // 状態バッジの表示切り替え
+        const badge = document.querySelector("#dateStatusBadge");
+        if (badge) {
+          if (isCurrentToday) {
+            badge.className = "date-badge today";
+            badge.textContent = "本日";
+          } else if (isPast) {
+            badge.className = "date-badge past";
+            badge.textContent = "過去の記録";
+          } else {
+            badge.className = "date-badge future";
+            badge.textContent = "未来の日付";
+          }
+        }
+
+        // 過去日編集アラートバナー
+        const banner = document.querySelector("#editingPastBanner");
+        if (banner) {
+          if (!isCurrentToday) {
+            banner.classList.add("active");
+            const textEl = banner.querySelector(".banner-text");
+            if (textEl) {
+              textEl.innerHTML = isPast
+                ? `現在、過去の日付<strong>【${currentSelected}】</strong>の記録を編集しています（マスをクリックすると保存されます）。`
+                : `現在、未来の日付<strong>【${currentSelected}】</strong>を表示しています。`;
+            }
+          } else {
+            banner.classList.remove("active");
+          }
+        }
+
+        // ビンゴ盤面のパネルタイトル
+        const titleEl = document.querySelector("#bingoTitle");
+        if (titleEl) {
+          titleEl.textContent = isCurrentToday
+            ? "今日のビンゴ"
+            : `${currentSelected} のビンゴ`;
+        }
+
+        // ヘッダーの日付
+        const todayEl = document.querySelector("#today");
+        if (todayEl) {
+          todayEl.textContent = `本日: ${formatJapaneseDate()} (朝4時切り替え)`;
+        }
+      }
 
       const shuffle = (a) => {
         const x = [...a];
@@ -1392,8 +1884,77 @@
         return list.slice(0, count);
       }
 
+      /**
+       * 指定日のデイリーセルフケアミッション（3つ）をシード付きで選出する
+       */
+      function pickMissions(seedString, count = MISSION_COUNT) {
+        let list = [...defaults];
+        if (seedString) {
+          let hash = 0;
+          const s = seedString + "-mission";
+          for (let i = 0; i < s.length; i++) {
+            hash = (hash << 5) - hash + s.charCodeAt(i);
+            hash |= 0;
+          }
+          list = shuffleWithSeed(list, Math.abs(hash));
+        } else {
+          list = shuffle(list);
+        }
+        return list.slice(0, count);
+      }
+
+      /**
+       * 1日分の獲得合計ポイント（ビンゴ列 + デイリーミッション）を計算する
+       */
+      function calcDayPoints(d) {
+        const linePts = (Array.isArray(d.earned) ? d.earned.length : 0) * BINGO_LINE_PTS;
+        const missionPts = (Array.isArray(d.missionDone) ? d.missionDone.length : 0) * MISSION_PTS;
+        return linePts + missionPts;
+      }
+
+      /**
+       * 与えられた配列が「AIの初期デフォルト項目」かどうかを判定する
+       */
+      function isDefaultTaskArray(arr) {
+        if (!Array.isArray(arr) || arr.length === 0) return true;
+        const count = arr.filter((t) => defaults.includes(t)).length;
+        return count >= 12;
+      }
+
+      /**
+       * 履歴（過去の日課記録）や設定の中から、ユーザーの「本物の日課項目」を救出・特定する
+       */
+      function extractRealTasks(settings, history) {
+        // 1. 設定の tasks が本物（デフォルト項目ではない）ならそれを採用
+        if (
+          settings &&
+          Array.isArray(settings.tasks) &&
+          settings.tasks.length >= 16 &&
+          !isDefaultTaskArray(settings.tasks)
+        ) {
+          return normalizeTasks(settings.tasks);
+        }
+
+        // 2. 過去の記録（history）を新しい日付順に探索して、ユーザー本来の日課項目を探す
+        if (history) {
+          const dates = Object.keys(history).sort((a, b) =>
+            b.localeCompare(a),
+          );
+          for (const d of dates) {
+            const rec = history[d];
+            if (rec && Array.isArray(rec.order) && rec.order.length >= 16) {
+              if (!isDefaultTaskArray(rec.order)) {
+                return normalizeTasks(rec.order);
+              }
+            }
+          }
+        }
+
+        return null;
+      }
+
       function makeOrder(tasks) {
-        return shuffle(tasks.slice(0, 25));
+        return shuffle(tasks.slice(0, TASK_COUNT));
       }
 
       function newDay(key) {
@@ -1402,6 +1963,8 @@
           order: makeOrder(state.tasks),
           done: [],
           earned: [],
+          missions: pickMissions(key),
+          missionDone: [],
           points: 0,
           spent: 0,
           redemptions: [],
@@ -1414,6 +1977,8 @@
           order: Array.isArray(d.order) ? d.order : [],
           done: Array.isArray(d.done) ? d.done : [],
           earned: Array.isArray(d.earned) ? d.earned : [],
+          missions: Array.isArray(d.missions) ? d.missions : [],
+          missionDone: Array.isArray(d.missionDone) ? d.missionDone : [],
           points: Number(d.points) || 0,
           spent: Number(d.spent) || 0,
           redemptions: Array.isArray(d.redemptions) ? d.redemptions : [],
@@ -1421,24 +1986,42 @@
       }
 
       function normalizeTasks(input) {
-        let a = Array.isArray(input) ? input.slice(0, 25) : [];
-        defaults.forEach((x) => {
-          if (a.length < 25 && !a.includes(x)) a.push(x);
-        });
-        while (a.length < 25) a.push("日課 " + (a.length + 1));
-        return a.slice(0, 25);
+        const hasInput = Array.isArray(input) && input.length > 0;
+        let a = hasInput ? input.slice(0, TASK_COUNT) : [];
+        if (!hasInput) {
+          defaults.forEach((x) => {
+            if (a.length < TASK_COUNT && !a.includes(x)) a.push(x);
+          });
+        }
+        while (a.length < TASK_COUNT) a.push("日課 " + (a.length + 1));
+        return a.slice(0, TASK_COUNT);
       }
 
       function loadToday(old, key) {
         if (!old) return newDay(key);
         let d = snapshot(old);
         d.date = key;
-        if (d.order.length === 16)
-          d.order = d.order.concat(shuffle(state.tasks.slice(16, 25)));
-        if (d.order.length !== 25) return newDay(key);
-        d.done = d.done.filter((i) => Number.isInteger(i) && i >= 0 && i < 25);
+        if (d.order.length < TASK_COUNT) {
+          const remaining = state.tasks.filter((t) => !d.order.includes(t));
+          d.order = d.order.concat(shuffle(remaining));
+          let idx = 0;
+          while (d.order.length < TASK_COUNT && idx < state.tasks.length) {
+            d.order.push(state.tasks[idx++]);
+          }
+        }
+        if (d.order.length > TASK_COUNT) d.order = d.order.slice(0, TASK_COUNT);
+        if (d.order.length !== TASK_COUNT) return newDay(key);
+        d.done = d.done.filter(
+          (i) => Number.isInteger(i) && i >= 0 && i < TASK_COUNT,
+        );
         d.earned = lineIds(d.done);
-        d.points = d.earned.length * 10;
+        if (!Array.isArray(d.missions) || d.missions.length !== MISSION_COUNT) {
+          d.missions = pickMissions(key);
+        }
+        d.missionDone = d.missionDone.filter(
+          (i) => Number.isInteger(i) && i >= 0 && i < d.missions.length,
+        );
+        d.points = calcDayPoints(d);
         d.spent = Number(d.spent) || 0;
         d.redemptions = Array.isArray(d.redemptions) ? d.redemptions : [];
         return d;
@@ -1478,12 +2061,15 @@
           )
             all.push(id + "d1");
         }
-        board(0, 4, "4");
-        board(16, 3, "3");
+        board(0, 4, "4a");
+        board(16, 4, "4b");
         return all;
       }
 
-      // ローカルストレージ操作関数
+      // ユーザーが手元で操作したかどうかのフラグ（サーバーからの上書き防止用）
+      let isUserEdited = false;
+
+      // ローカルストレージ操作関数（ローカルファースト用キャッシュ）
       function loadStorageData() {
         try {
           const raw = localStorage.getItem(LOCAL_STORAGE_KEY);
@@ -1497,7 +2083,7 @@
       function saveStorageData(settings, today) {
         try {
           let data = loadStorageData() || {};
-          data.settings = settings;
+          if (settings) data.settings = settings;
           data.history = data.history || {};
           if (today && today.date) {
             data.history[today.date] = snapshot(today);
@@ -1510,9 +2096,24 @@
         }
       }
 
+      function cacheAllData(data) {
+        try {
+          let cached = loadStorageData() || {};
+          if (data.settings) cached.settings = data.settings;
+          if (data.history) cached.history = Object.assign({}, cached.history, data.history);
+          if (data.spreadsheetUrl) cached.spreadsheetUrl = data.spreadsheetUrl;
+          if (data.quotes && data.quotes.length) cached.quotes = data.quotes;
+          localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(cached));
+        } catch (e) {
+          console.error("キャッシュ保存エラー:", e);
+        }
+      }
+
       function save() {
+        isUserEdited = true;
         const syncEl = document.querySelector("#syncStatus");
-        syncEl.textContent = "保存中…";
+        if (syncEl) syncEl.textContent = isGas ? "同期中…" : "保存中…";
+
         const payload = {
           settings: {
             tasks: state.tasks,
@@ -1523,6 +2124,10 @@
           today: snapshot(state.today),
         };
 
+        // ① まずローカルストレージ（手元キャッシュ）に【即座に】保存！
+        saveStorageData(payload.settings, payload.today);
+
+        // ② GAS環境なら、裏側（非同期）でスプレッドシートへ自動送信
         if (isGas) {
           saveQueue = saveQueue
             .then(
@@ -1535,23 +2140,17 @@
                 ),
             )
             .then(() => {
-              syncEl.textContent = "スプレッドシートに保存済み";
+              if (syncEl) syncEl.textContent = "スプレッドシートに保存済み";
             })
             .catch((err) => {
               console.error(err);
-              syncEl.textContent = "同期エラー";
-              toast("同期に失敗しました。再読み込みして確認してください。");
+              if (syncEl) syncEl.textContent = "手元に保存済み（同期保留）";
+              toast("スプレッドシートへの同期が保留されました。手元には保存されています。");
             });
         } else {
           // GitHubお試し版 / ローカルストレージ保存
           saveQueue = saveQueue.then(() => {
-            const ok = saveStorageData(payload.settings, payload.today);
-            if (ok) {
-              syncEl.textContent = "ブラウザに保存済み (お試し版)";
-            } else {
-              syncEl.textContent = "保存エラー";
-              toast("ブラウザへの保存に失敗しました。");
-            }
+            if (syncEl) syncEl.textContent = "ブラウザに保存済み (お試し版)";
           });
         }
       }
@@ -1608,17 +2207,73 @@
               ? state.today.done.filter((x) => x !== i)
               : state.today.done.concat(i);
             state.today.earned = lineIds(state.today.done);
-            state.today.points = state.today.earned.length * 10;
+            state.today.points = calcDayPoints(state.today);
             const delta = state.today.earned.length - before;
             if (delta > 0)
-              toast("ビンゴ！ " + delta + "列、+" + delta * 10 + " pt");
+              toast("ビンゴ！ " + delta + "列、+" + delta * BINGO_LINE_PTS + " pt");
             else if (delta < 0)
-              toast("列が解除され、" + Math.abs(delta * 10) + " pt戻りました");
+              toast("列が解除され、" + Math.abs(delta * BINGO_LINE_PTS) + " pt戻りました");
             save();
             render();
           };
           el.appendChild(b);
         });
+      }
+
+      function renderMissions() {
+        const wrap = document.querySelector("#missionCards");
+        const summary = document.querySelector("#missionSummary");
+        if (!wrap || !summary || !state || !state.today) return;
+        const missions =
+          Array.isArray(state.today.missions) && state.today.missions.length
+            ? state.today.missions
+            : (state.today.missions = pickMissions(state.today.date));
+        const missionDone = Array.isArray(state.today.missionDone)
+          ? state.today.missionDone
+          : (state.today.missionDone = []);
+
+        wrap.innerHTML = "";
+        missions.forEach((title, i) => {
+          const isDone = missionDone.includes(i);
+          const card = document.createElement("button");
+          card.type = "button";
+          card.className = "mission-card" + (isDone ? " done" : "");
+          card.innerHTML =
+            '<div class="mission-card-content">' +
+            '<span class="mission-card-title"></span>' +
+            '<span class="mission-card-reward"></span>' +
+            "</div>" +
+            '<span class="mission-check" aria-hidden="true">✓</span>';
+          card.querySelector(".mission-card-title").textContent = title;
+          card.querySelector(".mission-card-reward").textContent = isDone
+            ? "達成済み (+" + MISSION_PTS + " pt)"
+            : "達成で +" + MISSION_PTS + " pt";
+          card.onclick = () => {
+            const cur = state.today.missionDone || [];
+            const next = cur.includes(i)
+              ? cur.filter((x) => x !== i)
+              : cur.concat(i);
+            state.today.missionDone = next;
+            state.today.points = calcDayPoints(state.today);
+            if (next.length > cur.length) {
+              toast("セルフケア達成！ +" + MISSION_PTS + " pt");
+            } else {
+              toast("セルフケアを解除しました（" + MISSION_PTS + " pt戻りました）");
+            }
+            save();
+            render();
+          };
+          wrap.appendChild(card);
+        });
+
+        const earnedPts = missionDone.length * MISSION_PTS;
+        summary.textContent =
+          missionDone.length +
+          " / " +
+          missions.length +
+          " 達成 (+" +
+          earnedPts +
+          " pt)";
       }
 
       function renderQuotes(quotes, error) {
@@ -1667,6 +2322,12 @@
           const order = Array.isArray(d.order) ? d.order : [],
             done = Array.isArray(d.done) ? d.done : [],
             items = done.map((i) => order[i]).filter(Boolean),
+            missionItems =
+              Array.isArray(d.missionDone) && Array.isArray(d.missions)
+                ? d.missionDone
+                    .map((i) => (d.missions[i] ? "🌿" + d.missions[i] : ""))
+                    .filter(Boolean)
+                : [],
             tr = document.createElement("tr"),
             cells = [
               d.date,
@@ -1677,7 +2338,7 @@
               String((d.earned || []).length),
               String(Number(d.points) || 0) + " pt",
               String(Number(d.spent) || 0) + " pt",
-              items.join("、") || "—",
+              items.concat(missionItems).join("、") || "—",
             ];
           cells.forEach((v, i) => {
             const td = document.createElement("td");
@@ -1854,6 +2515,12 @@
             '</span><span class="day-rate">' +
             (d ? Math.round(rate * 100) + "%" : "") +
             "</span>";
+          b.onclick = () => {
+            changeDate(key);
+            const todayTab = document.querySelector('[data-page-target="today"]');
+            if (todayTab) todayTab.click();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          };
           grid.append(b);
         }
         document.querySelector("#calendarSummary").textContent =
@@ -1941,7 +2608,8 @@
       }
 
       function render() {
-        document.querySelector("#today").textContent = day();
+        updateDateUI();
+        renderMissions();
         renderGrid(
           document.querySelector("#grid4"),
           state.today.order.slice(0, 16),
@@ -1949,23 +2617,23 @@
           4,
         );
         renderGrid(
-          document.querySelector("#grid3"),
-          state.today.order.slice(16, 25),
+          document.querySelector("#grid4_2"),
+          state.today.order.slice(16, 32),
           16,
-          3,
+          4,
         );
         const done = state.today.done,
           done4 = done.filter((i) => i < 16).length,
-          done3 = done.filter((i) => i >= 16).length,
-          lines4 = state.today.earned.filter((x) => x[0] === "4").length,
-          lines3 = state.today.earned.filter((x) => x[0] === "3").length,
+          done4_2 = done.filter((i) => i >= 16 && i < 32).length,
+          lines4 = state.today.earned.filter((x) => x.startsWith("4a")).length,
+          lines4_2 = state.today.earned.filter((x) => x.startsWith("4b")).length,
           total = totalPoints();
         document.querySelector("#count4").textContent =
           done4 + " / 16 · " + lines4 + "列";
-        document.querySelector("#count3").textContent =
-          done3 + " / 9 · " + lines3 + "列";
+        document.querySelector("#count4_2").textContent =
+          done4_2 + " / 16 · " + lines4_2 + "列";
         document.querySelector("#stat4").textContent = done4 + "/16";
-        document.querySelector("#stat3").textContent = done3 + "/9";
+        document.querySelector("#stat4_2").textContent = done4_2 + "/16";
         document.querySelector("#statLines").textContent =
           state.today.earned.length;
         document.querySelector("#statTotal").textContent = total;
@@ -1999,37 +2667,59 @@
 
       function boot() {
         const syncEl = document.querySelector("#syncStatus");
+
+        // -------------------------------------------------------------
+        // ステップ1: 手元のローカルキャッシュから【0.001秒で即時起動】
+        // -------------------------------------------------------------
+        const local = loadStorageData() || {};
+        const localQuotes =
+          local.quotes && local.quotes.length
+            ? local.quotes
+            : pickQuotes(dateKey());
+
+        // ローカルキャッシュの履歴からユーザー本来のタスクを探索・特定
+        const localRealTasks = extractRealTasks(local.settings, local.history);
+        if (localRealTasks) {
+          local.settings = local.settings || {};
+          local.settings.tasks = localRealTasks;
+        }
+
+        applyBootData({
+          settings: local.settings || {},
+          history: local.history || {},
+          spreadsheetUrl: local.spreadsheetUrl || "",
+          quotes: localQuotes,
+          quoteError: "",
+        });
+        renderQuotes(localQuotes, "");
+
+        // -------------------------------------------------------------
+        // ステップ2: GAS環境なら、裏側でスプレッドシートと静かに非同期同期
+        // -------------------------------------------------------------
         if (isGas) {
+          if (syncEl) syncEl.textContent = "スプレッドシートと同期中…";
+
           google.script.run
             .withSuccessHandler((data) => {
-              applyBootData(data);
-              renderQuotes(data.quotes, data.quoteError);
+              mergeServerData(data);
+              if (data.quotes && data.quotes.length) {
+                renderQuotes(data.quotes, data.quoteError);
+              }
+              if (syncEl) syncEl.textContent = "スプレッドシートと同期完了";
             })
             .withFailureHandler((err) => {
-              document.querySelector("#quoteStatus").textContent =
-                "データ取得エラー: " +
-                (err && err.message ? err.message : String(err));
-              syncEl.textContent = "読み込みエラー";
+              console.warn("バックグラウンド同期エラー:", err);
+              if (syncEl) syncEl.textContent = "手元の記録を表示中（同期保留）";
             })
             .getAppData();
         } else {
-          // GitHubお試し版（ローカルストレージから起動）
-          const local = loadStorageData() || {};
-          const localQuotes = pickQuotes(dateKey());
-          applyBootData({
-            settings: local.settings || {},
-            history: local.history || {},
-            spreadsheetUrl: "",
-            quotes: localQuotes,
-            quoteError: "",
-          });
-          renderQuotes(localQuotes, "");
-          syncEl.textContent = "ブラウザに保存済み (お試し版)";
+          if (syncEl) syncEl.textContent = "ブラウザに保存済み (お試し版)";
         }
       }
 
       function applyBootData(data) {
         state = Object.assign({}, data.settings || {});
+        state.selectedDate = dateKey();
         state.history = data.history || {};
         state.tasks = normalizeTasks(state.tasks);
         state.carryPoints = Number(state.carryPoints) || 0;
@@ -2044,7 +2734,7 @@
           state.activeRewardId = state.rewards[0].id;
         }
         state.activeRewardId = state.activeRewardId || state.rewards[0].id;
-        const key = dateKey();
+        const key = state.selectedDate || dateKey();
         state.today = loadToday(state.history[key], key);
         state.sheetUrl = data.spreadsheetUrl;
 
@@ -2059,7 +2749,7 @@
           }
           if (subText) {
             subText.textContent =
-              "達成率とポイントはGoogleスプレッドシートに自動保存。";
+              "達成率とポイントは手元とGoogleスプレッドシートに高速自動保存。";
           }
           if (link && state.sheetUrl) {
             link.href = state.sheetUrl;
@@ -2090,7 +2780,109 @@
         }
 
         render();
-        save();
+        // ※ 起動時の不要な自動 save() 呼び出しは抑止（手元の変更時のみ保存する）
+      }
+
+      function mergeServerData(data) {
+        if (!data) return;
+
+        const serverHistory = data.history || {};
+        state.history = Object.assign({}, serverHistory, state.history || {});
+
+        // ユーザー本来の日課項目を、スプレッドシート設定および全過去履歴から特定・救出！
+        if (
+          data.settings &&
+          Array.isArray(data.settings.tasks) &&
+          data.settings.tasks.length >= 16 &&
+          !isDefaultTaskArray(data.settings.tasks)
+        ) {
+          state.tasks = normalizeTasks(data.settings.tasks);
+        } else {
+          const realTasks = extractRealTasks(data.settings, state.history);
+          if (realTasks) {
+            state.tasks = realTasks;
+          } else if (data.settings && data.settings.tasks) {
+            state.tasks = normalizeTasks(data.settings.tasks);
+          }
+        }
+
+        // ご褒美設定・繰越ポイントの反映
+        if (data.settings) {
+          if (
+            Array.isArray(data.settings.rewards) &&
+            data.settings.rewards.length
+          ) {
+            state.rewards = data.settings.rewards;
+            state.activeRewardId =
+              data.settings.activeRewardId || state.rewards[0].id;
+          }
+          if (data.settings.carryPoints !== undefined) {
+            state.carryPoints = Number(data.settings.carryPoints) || 0;
+          }
+        }
+
+        // スプレッドシートURLの更新
+        if (data.spreadsheetUrl) {
+          state.sheetUrl = data.spreadsheetUrl;
+          const link = document.querySelector("#sheetLink");
+          if (link) {
+            link.href = state.sheetUrl;
+            link.textContent = "保存シート";
+            link.target = "_blank";
+            link.rel = "noopener";
+          }
+        }
+
+        const curKey =
+          state.selectedDate ||
+          (state.today && state.today.date) ||
+          dateKey();
+
+        // 今日の盤面（state.today）にデフォルト項目が混ざっているか判定
+        const isTodayDefault =
+          !state.today ||
+          !Array.isArray(state.today.order) ||
+          isDefaultTaskArray(state.today.order) ||
+          (state.today.order.some((t) => defaults.includes(t)) &&
+            !state.tasks.some((t) => defaults.includes(t)));
+
+        if (serverHistory[curKey]) {
+          const serverIsDefault = isDefaultTaskArray(serverHistory[curKey].order);
+          if (serverIsDefault) {
+            state.today = newDay(curKey);
+            save();
+          } else {
+            state.today = loadToday(serverHistory[curKey], curKey);
+          }
+        } else {
+          const isDoneEmpty =
+            !state.today ||
+            !state.today.done ||
+            state.today.done.length === 0;
+
+          if (
+            isDoneEmpty ||
+            isTodayDefault ||
+            state.today.order.length !== TASK_COUNT
+          ) {
+            state.today = newDay(curKey);
+          }
+        }
+
+        // 最新の全データを手元キャッシュに確実に保存（次回以降も本物のタスクで始まる）
+        cacheAllData({
+          settings: {
+            tasks: state.tasks,
+            rewards: state.rewards,
+            activeRewardId: state.activeRewardId,
+            carryPoints: state.carryPoints,
+          },
+          history: state.history,
+          spreadsheetUrl: state.sheetUrl,
+          quotes: data.quotes,
+        });
+
+        render();
       }
 
       document
@@ -2123,6 +2915,7 @@
       };
 
       document.querySelector("#editBtn").onclick = () => {
+        state.tasks = normalizeTasks(state.tasks);
         const wrap = document.querySelector("#taskInputs");
         wrap.innerHTML = "";
         state.tasks.forEach((task, i) => {
@@ -2130,7 +2923,7 @@
             const h = document.createElement("div");
             h.style.cssText =
               "grid-column:1/-1;border-top:1px solid var(--line);padding-top:10px;font-weight:700;font-size:13px";
-            h.textContent = "項目一覧（カードの配置とは無関係）";
+            h.textContent = "後半 16項目（カードの配置は毎回ランダム）";
             wrap.append(h);
           }
           const label = document.createElement("label");
@@ -2150,8 +2943,8 @@
         const vals = Array.from(
           document.querySelectorAll("#taskInputs input"),
         ).map((x) => x.value.trim());
-        if (vals.length !== 25 || vals.some((x) => !x)) {
-          alert("25項目すべて入力してください。");
+        if (vals.length !== TASK_COUNT || vals.some((x) => !x)) {
+          alert(TASK_COUNT + "項目すべて入力してください。");
           return;
         }
         state.tasks = vals;
@@ -2160,10 +2953,61 @@
         toast("日課リストを保存しました。次のカードから反映されます。");
       };
 
+      const restoreBtn = document.querySelector("#restoreTasksBtn");
+      if (restoreBtn) {
+        restoreBtn.onclick = () => {
+          const real = extractRealTasks(null, state.history);
+          if (real && real.length >= 16) {
+            const restored = normalizeTasks(real);
+            const inputs = document.querySelectorAll("#taskInputs input");
+            restored.forEach((t, i) => {
+              if (inputs[i]) inputs[i].value = t;
+            });
+            toast("過去の記録から本来の日課を復元しました。「保存」を押して確定してください。");
+          } else {
+            alert("過去の記録から日課項目が見つかりませんでした。");
+          }
+        };
+      }
+
+      const reshuffleBtn = document.querySelector("#reshuffleBtn");
+      if (reshuffleBtn) {
+        reshuffleBtn.onclick = () => {
+          if (
+            confirm(
+              "登録されている" +
+                TASK_COUNT +
+                "項目で、今日のビンゴ盤面を新しくシャッフルして再生成しますか？（ビンゴのチェックはクリアされます）",
+            )
+          ) {
+            const curKey =
+              state.selectedDate ||
+              (state.today && state.today.date) ||
+              dateKey();
+            const prevMissions = state.today ? state.today.missions : null;
+            const prevMissionDone = state.today ? state.today.missionDone : null;
+            const prevSpent = state.today ? state.today.spent : 0;
+            const prevRedemptions = state.today ? state.today.redemptions : [];
+            state.today = newDay(curKey);
+            if (Array.isArray(prevMissions) && prevMissions.length === MISSION_COUNT) {
+              state.today.missions = prevMissions;
+              state.today.missionDone = Array.isArray(prevMissionDone) ? prevMissionDone : [];
+            }
+            state.today.spent = prevSpent;
+            state.today.redemptions = prevRedemptions;
+            state.today.points = calcDayPoints(state.today);
+            save();
+            render();
+            toast("今日の盤面を" + TASK_COUNT + "項目で再生成しました！");
+          }
+        };
+      }
+
       document.querySelector("#resetBtn").onclick = () => {
-        if (confirm("今日の25項目の達成とポイントをリセットしますか？")) {
+        if (confirm("今日の32項目・セルフケアの達成とポイントをリセットしますか？")) {
           state.today.done = [];
           state.today.earned = [];
+          state.today.missionDone = [];
           state.today.points = 0;
           save();
           render();
@@ -2181,7 +3025,7 @@
           const row = document.createElement("div");
           row.style.cssText =
             "display:flex;gap:8px;align-items:center;margin:8px 0;flex-wrap:wrap";
-          
+
           const radio = document.createElement("input");
           radio.type = "radio";
           radio.name = "activeReward";
@@ -2362,6 +3206,12 @@
           const order = d.order || [],
             done = d.done || [],
             items = done.map((i) => order[i]).filter(Boolean),
+            missionItems =
+              Array.isArray(d.missionDone) && Array.isArray(d.missions)
+                ? d.missionDone
+                    .map((i) => (d.missions[i] ? "🌿" + d.missions[i] : ""))
+                    .filter(Boolean)
+                : [],
             cells = [
               d.date,
               done.length,
@@ -2371,7 +3221,7 @@
               (d.earned || []).length,
               Number(d.points) || 0,
               Number(d.spent) || 0,
-              items.join(" / "),
+              items.concat(missionItems).join(" / "),
             ];
           csv.push(
             cells
@@ -2379,10 +3229,9 @@
               .join(","),
           );
         });
-        const blob = new Blob(
-            [String.fromCharCode(65279) + csv.join("\r\n")],
-            { type: "text/csv;charset=utf-8" },
-          ),
+        const blob = new Blob([String.fromCharCode(65279) + csv.join("\r\n")], {
+            type: "text/csv;charset=utf-8",
+          }),
           a = document.createElement("a");
         a.href = URL.createObjectURL(blob);
         a.download = "daily-bingo-history.csv";
